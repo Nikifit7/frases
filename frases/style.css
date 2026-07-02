@@ -1,0 +1,54 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); /* fundo animado escuro */
+  color: #f0f0f0;
+  min-height: 100vh; /* Garante que o fundo cubra a tela toda */
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 2rem;
+  color: #ffdd57;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(145deg, #1f1f1f, #2d2d2d);
+  border-radius: 15px;
+  padding: 18px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.6);
+  cursor: pointer;
+  /* Centraliza o ponto de animação e define transição suave */
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease, background 0.3s;
+  will-change: transform, box-shadow; /* Melhora a performance da animação */
+}
+
+.card:hover {
+  transform: translateY(-8px); /* Eleva o card suavemente sem conflitar com o scale do JS */
+  background: linear-gradient(145deg, #292929, #3a3a3a);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.8), 0 0 20px rgba(0, 150, 255, 0.4);
+}
+
+.pt {
+  color: #ffdd57;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+.en {
+  color: #00c3ff;
+  margin-top: 6px;
+  font-size: 1rem;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}

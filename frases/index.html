@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 Frases mais importantes em Inglês</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>📚 100 frases mais importantes em inglês<br> BY Monique Navarro </h2>
+  
+  <div class="grid" id="lista"></div>
+
+  <!-- 🔊 Carrega a biblioteca de voz externa -->
+  <script src="https://code.responsivevoice.org/responsivevoice.js?key=YOUR_KEY"></script>
+  
+  <!-- JavaScript embutido para evitar bloqueios do navegador local -->
+  <script>
+    const frases = [
+      // 👋 Cumprimentos e apresentações
+      ["Olá, como você está?", "Hello, how are you?"],
+      ["Estou bem, obrigado.", "I’m fine, thank you."],
+      ["Qual é o seu nome?", "What’s your name?"],
+      ["Meu nome é Maria.", "My name is Maria."],
+      ["Muito prazer em conhecê-lo.", "Nice to meet you."],
+      ["De onde você é?", "Where are you from?"],
+      ["Eu sou do Brasil.", "I am from Brazil."],
+      ["Você fala inglês?", "Do you speak English?"],
+      ["Só um pouco.", "Just a little."],
+      ["Quantos anos você tem?", "How old are you?"],
+
+      // 🏠 Dia a dia
+      ["Que horas são?", "What time is it?"],
+      ["Eu estou com fome.", "I am hungry."],
+      ["Eu estou com sede.", "I am thirsty."],
+      ["Preciso de ajuda.", "I need help."],
+      ["Estou atrasado.", "I am late."],
+      ["Até amanhã.", "See you tomorrow."],
+      ["Até logo.", "See you later."],
+      ["Tenha um bom dia.", "Have a nice day."],
+      ["Boa sorte!", "Good luck!"],
+      ["Desculpe.", "Sorry."],
+
+      // 🛍 Compras
+      ["Quanto custa isso?", "How much is this?"],
+      ["Eu gostaria de comprar isso.", "I would like to buy this."],
+      ["Você aceita cartão?", "Do you accept card?"],
+      ["Onde está o caixa?", "Where is the cashier?"],
+      ["Você tem um tamanho maior?", "Do you have a bigger size?"],
+      ["Você tem um tamanho menor?", "Do you have a smaller size?"],
+      ["Posso experimentar?", "Can I try it on?"],
+      ["Está caro.", "It’s expensive."],
+      ["Está barato.", "It’s cheap."],
+      ["Eu só estou olhando.", "I’m just looking."],
+
+      // 🍽 Restaurante
+      ["O cardápio, por favor.", "The menu, please."],
+      ["Eu quero um café.", "I want a coffee."],
+      ["Eu gostaria de água sem gás.", "I would like still water."],
+      ["O que você recomenda?", "What do you recommend?"],
+      ["Está delicioso.", "It’s delicious."],
+      ["A conta, por favor.", "The bill, please."],
+      ["Posso pagar com cartão?", "Can I pay by card?"],
+      ["Eu sou vegetariano.", "I am vegetarian."],
+      ["Sem açúcar, por favor.", "No sugar, please."],
+      ["Obrigado pelo serviço.", "Thank you for the service."],
+
+      // 🚕 Viagem e transporte
+      ["Onde fica o ponto de ônibus?", "Where is the bus stop?"],
+      ["Onde fica a estação de trem?", "Where is the train station?"],
+      ["Eu preciso de um táxi.", "I need a taxi."],
+      ["Quanto custa a corrida?", "How much is the ride?"],
+      ["Eu quero ir ao aeroporto.", "I want to go to the airport."],
+      ["O voo está atrasado.", "The flight is delayed."],
+      ["Onde é o check-in?", "Where is the check-in?"],
+      ["Onde é a saída?", "Where is the exit?"],
+      ["Qual é o portão de embarque?", "What is the boarding gate?"],
+      ["Minha mala está perdida.", "My luggage is lost."],
+
+      // 🏥 Saúde
+      ["Eu não me sinto bem.", "I don’t feel well."],
+      ["Preciso de um médico.", "I need a doctor."],
+      ["Onde fica o hospital?", "Where is the hospital?"],
+      ["Estou com dor de cabeça.", "I have a headache."],
+      ["Estou com dor de estômago.", "I have a stomachache."],
+      ["Estou com febre.", "I have a fever."],
+      ["Estou gripado.", "I have a cold."],
+      ["Tem farmácia aqui perto?", "Is there a pharmacy nearby?"],
+      ["Preciso de remédio.", "I need medicine."],
+      ["É uma emergência.", "It’s an emergency."],
+
+      // 📖 Escola e trabalho
+      ["Qual é o dever de casa?", "What is the homework?"],
+      ["Eu não entendi.", "I didn’t understand."],
+      ["Pode repetir, por favor?", "Can you repeat, please?"],
+      ["Eu tenho uma dúvida.", "I have a question."],
+      ["Onde fica a sala de aula?", "Where is the classroom?"],
+      ["A que horas começa a aula?", "What time does the class start?"],
+      ["Eu trabalho em um escritório.", "I work in an office."],
+      ["Eu sou estudante.", "I am a student."],
+      ["Eu tenho uma reunião.", "I have a meeting."],
+      ["Preciso de ajuda com isso.", "I need help with this."],
+
+      // 👫 Conhecendo pessoas
+      ["Você mora aqui?", "Do you live here?"],
+      ["Onde você mora?", "Where do you live?"],
+      ["Você é casado?", "Are you married?"],
+      ["Você tem filhos?", "Do you have children?"],
+      ["O que você faz?", "What do you do?"],
+      ["Eu gosto de música.", "I like music."],
+      ["Eu gosto de viajar.", "I like traveling."],
+      ["Qual é o seu hobby?", "What’s your hobby?"],
+      ["Eu gosto de esportes.", "I like sports."],
+      ["Vamos sair amanhã?", "Shall we go out tomorrow?"],
+
+      // 💼 Entrevista de emprego
+      ["Fale sobre você.", "Tell me about yourself."],
+      ["Quais são seus pontos fortes?", "What are your strengths?"],
+      ["Quais são seus pontos fracos?", "What are your weaknesses?"],
+      ["Por que você quer trabalhar aqui?", "Why do you want to work here?"],
+      ["Qual é sua experiência?", "What is your experience?"],
+      ["Você gosta de trabalhar em equipe?", "Do you like working in a team?"],
+      ["Você pode começar imediatamente?", "Can you start immediately?"],
+      ["Qual é a sua expectativa salarial?", "What is your salary expectation?"],
+      ["Você fala outras línguas?", "Do you speak other languages?"],
+      ["Obrigado pela oportunidade.", "Thank you for the opportunity."],
+
+      // ❓ Pedindo informações
+      ["Onde fica o banheiro?", "Where is the bathroom?"],
+      ["Pode me ajudar?", "Can you help me?"],
+      ["Onde é a saída?", "Where is the exit?"],
+      ["Qual é o caminho para a estação?", "What is the way to the station?"],
+      ["Está longe daqui?", "Is it far from here?"],
+      ["Quanto tempo leva até lá?", "How long does it take to get there?"],
+      ["Pode mostrar no mapa?", "Can you show me on the map?"],
+      ["Que ônibus eu pego?", "Which bus do I take?"],
+      ["É perto daqui?", "Is it near here?"],
+      ["Obrigado pela ajuda.", "Thank you for your help."]
+    ];
+
+    function speak(text) {
+      if (window.responsiveVoice) {
+        responsiveVoice.speak(text, "US English Female");
+      } else if ("speechSynthesis" in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        speechSynthesis.cancel();
+        speechSynthesis.speak(utterance);
+      }
+    }
+
+    const lista = document.getElementById("lista");
+    frases.forEach(([pt, en]) => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `<div class="pt">${pt}</div><div class="en">${en}</div>`;
+      
+      div.onclick = () => {
+        speak(en);
+        div.style.transform = "translateY(-8px) scale(1.03)";
+        div.style.boxShadow = "0 12px 20px rgba(0,0,0,0.8), 0 0 25px rgba(0, 200, 255, 0.7)";
+        setTimeout(() => {
+          div.style.transform = "";
+          div.style.boxShadow = "";
+        }, 250);
+      };
+      
+      lista.appendChild(div);
+    });
+  </script>
+</body>
+</html>
